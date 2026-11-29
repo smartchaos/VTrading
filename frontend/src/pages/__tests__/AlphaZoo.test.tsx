@@ -75,6 +75,7 @@ it.each([
   [["equity_cn"], "csi300"],
   [["equity_us", "equity_in"], "sp500"],
   [["equity_cn", "equity_in"], "csi300"],
+  [["equity_us", "equity_cn"], "csi300"],
 ])("uses the appropriate browse shortcut for %j", async (universes, expected) => {
   mock.list.mockResolvedValue({ status: "ok", alphas: [{ id: "alpha101_001", zoo: "alpha101", theme: ["reversal"], universe: universes }], total: 1, returned: 1, truncated: false });
   renderAt("/alpha-zoo");
@@ -87,6 +88,7 @@ it.each([
   [["equity_in"], "nifty100"],
   [["equity_us"], "sp500"],
   [["equity_cn"], "csi300"],
+  [["equity_us", "equity_cn"], "csi300"],
 ])("maps detail metadata %j to its benchmark panel", async (universes, expected) => {
   mock.detail.mockResolvedValue({ status: "ok", alpha: { id: "alpha101_001", zoo: "alpha101", meta: { universe: universes } }, source_code: "# synthetic detail fixture" });
   renderAt("/alpha-zoo/alpha101_001");

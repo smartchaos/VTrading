@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from src.tools.paper_trade.accounts import PaperAccounts
+from src.vtrading_profile import DEFAULT_PAPER_MARKET, PAPER_COMMAND_HELP, PAPER_MARKET_HELP
 
 
 def add_parser(subparsers):
@@ -13,12 +14,17 @@ def add_parser(subparsers):
         subparsers: Parent subparser collection for the paper command.
     """
     parser = subparsers.add_parser(
-        "paper", help="Forward paper accounts; never places real orders"
+        "paper", help=PAPER_COMMAND_HELP
     )
     commands = parser.add_subparsers(dest="paper_command", required=True)
     create = commands.add_parser("create", help="Start today or next trading session")
     create.add_argument("--label", required=True)
-    create.add_argument("--market", required=True, choices=["cn_a", "hk", "us"])
+    create.add_argument(
+        "--market",
+        default=DEFAULT_PAPER_MARKET,
+        choices=["cn_a", "hk", "us"],
+        help=PAPER_MARKET_HELP,
+    )
     create.add_argument(
         "--state", required=True, help="JSON file with cash and positions"
     )

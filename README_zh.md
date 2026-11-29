@@ -1,3 +1,5 @@
+> **VTrading** 是面向中国大陆 A 股研究与模拟交易的个人分支。安装、运行和边界见 [README.md](README.md) 与 [guides/a-share.md](guides/a-share.md)。下文是上游 HKUDS/Vibe-Trading 的中文介绍。这不是投资建议，也不进行实盘下单。
+
 <p align="center">
   <a href="README.md">English</a> | <b>中文</b> | <a href="README_ja.md">日本語</a> | <a href="README_ko.md">한국어</a> | <a href="README_ar.md">العربية</a> | <a href="README_es.md">Español</a> | <a href="README_id.md">Bahasa Indonesia</a>
 </p>

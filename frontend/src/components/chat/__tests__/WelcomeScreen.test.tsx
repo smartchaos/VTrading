@@ -66,15 +66,15 @@ describe("WelcomeScreen", () => {
     const actions = [
       {
         label: "Research a stock",
-        prompt: "Research AAPL: summarize its business, recent financial performance, and key risks using current data. State the sources and dates, and flag missing information.",
+        prompt: "Research Kweichow Moutai (600519.SH) on the A-share market: summarize its business, recent financial performance, and key risks using current data. State the sources and dates, and flag missing information. This is research, not investment advice.",
       },
       {
         label: "Test a strategy",
-        prompt: "Backtest a 20/60-day moving-average strategy on AAPL over the past year. Compare returns and drawdowns with buy-and-hold, and include trading costs. Keep this research-only.",
+        prompt: "Backtest a 20/60-day moving-average strategy on 600519.SH for 2023-2024. Compare returns and drawdowns with buy-and-hold of 000300.SH (CSI 300), and include trading costs. Keep this research-only. Do not place live orders.",
       },
       {
         label: "Review my holdings",
-        prompt: "Summarize my connected accounts and holdings, including concentration and portfolio risks. If no account is connected, explain how to set one up first. Do not place or modify orders.",
+        prompt: "Summarize a paper A-share account if one exists, including cash, positions, and concentration. If none exists, explain how to create one in Paper trading with market cn_a. Do not place or modify live broker orders.",
       },
     ];
     const user = userEvent.setup();

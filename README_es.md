@@ -1,3 +1,5 @@
+> This repository is **VTrading**, a personal A-share research and paper-trading fork. Start at [README.md](README.md) and [guides/a-share.md](guides/a-share.md). The page below is the upstream Vibe-Trading translation. Clone `https://github.com/smartchaos/VTrading.git`, not HKUDS/Vibe-Trading. This is not investment advice and not live trading.
+
 <p align="center">
   <a href="README.md">English</a> | <a href="README_zh.md">中文</a> | <a href="README_ja.md">日本語</a> | <a href="README_ko.md">한국어</a> | <a href="README_ar.md">العربية</a> | <b>Español</b> | <a href="README_id.md">Bahasa Indonesia</a>
 </p>

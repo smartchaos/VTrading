@@ -20,9 +20,9 @@ export function PaperTrading() {
   const [accounts, setAccounts] = useState<PaperAccount[]>([]);
   const [selected, setSelected] = useState("");
   const [label, setLabel] = useState("");
-  const [market, setMarket] = useState("us");
+  const [market, setMarket] = useState("cn_a");
   const [start, setStart] = useState("today");
-  const [cash, setCash] = useState("100000");
+  const [cash, setCash] = useState("1000000");
   const [positions, setPositions] = useState<PaperPosition[]>([]);
   const [orders, setOrders] = useState<PaperOrder[]>([]);
   const [mode, setMode] = useState("orders");
@@ -213,7 +213,7 @@ export function PaperTrading() {
                     value={market}
                     onChange={(e) => setMarket(e.target.value)}
                   >
-                    {(["us", "hk", "cn_a"] as const).map((m) => (
+                    {(["cn_a", "hk", "us"] as const).map((m) => (
                       <option key={m} value={m}>
                         {t(`paper.${m}`)}
                       </option>

@@ -42,10 +42,10 @@
       "optionsLab": "Build option strategies, explore payoff and risk, and browse US option chains.",
       "correlation": "Compare how assets move together.",
       "scheduled": "Repeat a research task on a schedule.",
-      "runtime": "Check broker connections and trading runtime status.",
+      "runtime": "Live broker trading is unused in VTrading. This page is secondary and does not send orders.",
       "settings": "Configure models, data sources, and broker connections.",
       "pixelOffice": "Plan and assign research tasks. Assignment does not start execution; ranks are labels and grant no trading permissions.",
-      "paperTrading": "Test daily trades with simulated funds. No broker orders are sent. Results exclude cash dividends and are not a total-return record.",
+      "paperTrading": "A-share paper trading is the default. Simulated funds only — no broker orders are sent. Results exclude cash dividends and are not a total-return record or investment advice.",
       "researchLab": "Test trading costs, frozen out-of-sample parameters, factor definitions and saved research evidence."
     },
     "instructions": {
@@ -88,7 +88,7 @@
     "collapse": "Collapse",
     "expand": "Expand",
     "skipToMain": "Skip to main content",
-    "sidebar": "Vibe-Trading sidebar",
+    "sidebar": "VTrading sidebar",
     "mainNavigation": "Main navigation",
     "about": "About",
     "sessionsLoadFailed": "Cannot load conversations.",
@@ -396,9 +396,9 @@
       "backtest": "Test a strategy",
       "portfolio": "Review my holdings",
       "hint": "Examples fill the message box. Edit the symbol or strategy before sending.",
-      "researchPrompt": "Research AAPL: summarize its business, recent financial performance, and key risks using current data. State the sources and dates, and flag missing information.",
-      "backtestPrompt": "Backtest a 20/60-day moving-average strategy on AAPL over the past year. Compare returns and drawdowns with buy-and-hold, and include trading costs. Keep this research-only.",
-      "portfolioPrompt": "Summarize my connected accounts and holdings, including concentration and portfolio risks. If no account is connected, explain how to set one up first. Do not place or modify orders."
+      "researchPrompt": "Research Kweichow Moutai (600519.SH) on the A-share market: summarize its business, recent financial performance, and key risks using current data. State the sources and dates, and flag missing information. This is research, not investment advice.",
+      "backtestPrompt": "Backtest a 20/60-day moving-average strategy on 600519.SH for 2023-2024. Compare returns and drawdowns with buy-and-hold of 000300.SH (CSI 300), and include trading costs. Keep this research-only. Do not place live orders.",
+      "portfolioPrompt": "Summarize a paper A-share account if one exists, including cash, positions, and concentration. If none exists, explain how to create one in Paper trading with market cn_a. Do not place or modify live broker orders."
     },
     "categories": {
       "multiMarketBacktest": "A-Share Backtest",
@@ -2697,7 +2697,7 @@
   },
   "paper": {
     "title": "Paper trading",
-    "description": "Test daily trades with simulated funds. No broker orders are sent. Results exclude cash dividends and are not a total-return record.",
+    "description": "A-share paper trading is the default. Simulated funds only — no broker orders are sent. Results exclude cash dividends and are not a total-return record or investment advice.",
     "accounts": "Accounts",
     "newAccount": "New paper account",
     "eligible": "Eligible from {{date}}; holidays wait for the next available session.",
@@ -2709,7 +2709,7 @@
     "today": "Today",
     "nextSession": "Next trading session",
     "initialPositions": "Initial positions (quantity and average cost)",
-    "symbol": "Symbol (e.g. AAPL.US)",
+    "symbol": "Symbol (e.g. 600519.SH)",
     "quantity": "Quantity",
     "cost": "Average cost",
     "remove": "Remove",
