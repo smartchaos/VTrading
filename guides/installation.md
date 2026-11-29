@@ -1,5 +1,9 @@
 # Installation and providers
 
+> VTrading install and run steps, including the A-share paper-trading default, are in [a-share.md](a-share.md). Clone `https://github.com/smartchaos/VTrading.git`. Live broker trading is unused. Do not commit a filled `.env`.
+
+
+
 ## Installation details
 
 For an installed PyPI copy, `vibe-trading update` upgrades the package. Editable and version-control installations receive instructions for updating their checkout. To start just the HTTP API, run `vibe-trading serve --port 8899`.
@@ -96,8 +100,8 @@ LANGCHAIN_MODEL_NAME=claude-opus-5-5
 ### Path A: Docker (zero setup)
 
 ```bash
-git clone https://github.com/HKUDS/Vibe-Trading.git
-cd Vibe-Trading
+git clone https://github.com/smartchaos/VTrading.git
+cd VTrading
 cp agent/.env.example agent/.env
 # Edit agent/.env — uncomment your LLM provider and set API key
 docker compose up --build
@@ -126,8 +130,8 @@ Your data survives updates: persistent memory, the cross-session search index, u
 ### Path B: Local install
 
 ```bash
-git clone https://github.com/HKUDS/Vibe-Trading.git
-cd Vibe-Trading
+git clone https://github.com/smartchaos/VTrading.git
+cd VTrading
 python -m venv .venv
 
 # Activate

@@ -9,6 +9,7 @@ from rich.text import Text
 
 from cli._version import __version__ as _VERSION
 from cli.theme import Theme
+from src.vtrading_profile import PRODUCT_NAME
 
 _LOGO: Final[tuple[str, ...]] = (
     r"__      ___ _             _______             _ _             ",
@@ -87,6 +88,9 @@ def print_banner(
         console.print(rendered)
 
     meta = Text(pad)
-    meta.append(f"vibe-trading v{version}  ·  {mode}  ·  {model}", style=Theme.muted)
+    meta.append(
+        f"{PRODUCT_NAME} v{version}  ·  A-share research  ·  {mode}  ·  {model}",
+        style=Theme.muted,
+    )
     console.print(meta)
     console.print()

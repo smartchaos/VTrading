@@ -1,5 +1,9 @@
 # Portfolio and broker connections
 
+> VTrading does not use live broker orders. The profiles below are upstream capabilities and stay secondary. Research and paper trading do not call them. Do not put broker secrets in the repository.
+
+
+
 ### Import an extraETF holdings export
 
 Open **Portfolio → Manage accounts → Import extraETF Investments**, choose the official Investments CSV, confirm the number of holdings in extraETF, and choose the maximum file age you accept. Add the imported source, save, and refresh. Transactions, dividends and X-Ray exports are not holdings and are refused. Imports are local file evidence, separate from broker connections; no extraETF login or browser scraping is used.

@@ -91,11 +91,24 @@ const BENCH_UNIVERSE_FOR_METADATA: Record<string, string> = {
   crypto: "btc-usdt",
 };
 
+// When a factor lists more than one market, prefill the A-share panel.
+function preferredBenchUniverse(metadataUniverses: readonly string[] | undefined): string {
+  const available = new Set(
+    (metadataUniverses ?? [])
+      .map((universe) => BENCH_UNIVERSE_FOR_METADATA[universe])
+      .filter((universe): universe is string => Boolean(universe)),
+  );
+  for (const universe of ["csi300", "sp500", "nifty100", "btc-usdt"] as const) {
+    if (available.has(universe)) return universe;
+  }
+  return "";
+}
+
 // Factor-metadata universes for the browse filter; GET /alpha/list filters on
 // these directly (they are the values shown in each alpha's "universe" column).
 const FILTER_UNIVERSE_OPTIONS = [
-  { value: "equity_us" },
   { value: "equity_cn" },
+  { value: "equity_us" },
   { value: "equity_hk" },
   { value: "equity_in" },
   { value: "equity_kr" },
@@ -156,10 +169,7 @@ function BrowseView() {
   const toggleSelected = (id: string) => setDraft((d) => ({ ...d, selected: d.selected.includes(id) ? d.selected.filter((v) => v !== id) : [...d.selected, id] }));
 
   const selectedAlpha = selected.size === 1 ? alphas.find((a) => selected.has(a.id)) : undefined;
-  // Retain the existing US/CN preference for factors that support several markets.
-  const selectedBenchUniverse = selectedAlpha?.universe.includes("equity_us") ? "sp500"
-    : selectedAlpha?.universe.includes("equity_cn") ? "csi300"
-    : selectedAlpha?.universe.includes("equity_in") ? "nifty100" : "csi300";
+  const selectedBenchUniverse = preferredBenchUniverse(selectedAlpha?.universe) || "csi300";
 
   const compareHref =
     selected.size >= 2
@@ -521,9 +531,7 @@ function DetailView({ alphaId }: DetailProps) {
   // universes; translate only names with panel loaders, and drop
   // the prefill when the alpha's markets have no benchmark panel (e.g. Korea)
   // rather than handing BenchView a value its selector cannot hold.
-  const benchUniverse = (((meta["universe"] as string[] | undefined) || [])
-    .map((u) => BENCH_UNIVERSE_FOR_METADATA[u])
-    .find(Boolean)) || "";
+  const benchUniverse = preferredBenchUniverse(meta["universe"] as string[] | undefined);
 
   // Keep period in sync with the BenchView form default so the prefilled
   // form values match what users see if they click "Run bench" from here.

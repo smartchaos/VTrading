@@ -2,6 +2,8 @@
 from __future__ import annotations
 import argparse
 
+from src.vtrading_profile import LIVE_RUNNER_HELP_PREFIX
+
 def register(subparsers: argparse._SubParsersAction) -> None:
     """Register trading connector profile subcommands.
 
@@ -132,13 +134,13 @@ def register(subparsers: argparse._SubParsersAction) -> None:
     connector_history.add_argument("--limit", dest="bar_limit", type=int, default=90, help="Number of bars for SDK connectors")
 
     for name, help_text in (
-        ("start", "Start the selected live connector runner"),
-        ("stop", "Stop the selected live connector runner"),
-        ("halt", "Trip the selected live connector kill switch"),
-        ("resume", "Clear the selected live connector kill switch"),
-        ("revoke", "Revoke the selected live connector OAuth token and mandate"),
+        ("start", LIVE_RUNNER_HELP_PREFIX + "Start the selected live connector runner"),
+        ("stop", LIVE_RUNNER_HELP_PREFIX + "Stop the selected live connector runner"),
+        ("halt", LIVE_RUNNER_HELP_PREFIX + "Trip the selected live connector kill switch"),
+        ("resume", LIVE_RUNNER_HELP_PREFIX + "Clear the selected live connector kill switch"),
+        ("revoke", LIVE_RUNNER_HELP_PREFIX + "Revoke the selected live connector OAuth token and mandate"),
     ):
-        p = connector_subparsers.add_parser(name, help=help_text)
+        p = connector_subparsers.add_parser(name, help=help_text, description=help_text)
         _add_connector_profile_arg(p)
 
     runner_settings = connector_subparsers.add_parser(

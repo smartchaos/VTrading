@@ -439,7 +439,7 @@
     "type": null
    }
   ],
-  "description": "Vibe-Trading CLI",
+  "description": "VTrading — A-share research, backtests and paper trading (command: vibe-trading). Not investment advice and not live trading.",
   "epilog": null,
   "exclusive": [],
   "groups": [
@@ -2256,7 +2256,7 @@
     "type": null
    }
   ],
-  "description": null,
+  "description": "Unused in VTrading (no live orders). Trip the selected live connector kill switch",
   "epilog": null,
   "exclusive": [],
   "groups": [
@@ -2275,7 +2275,7 @@
     "title": "options"
    }
   ],
-  "help": "Trip the selected live connector kill switch"
+  "help": "Unused in VTrading (no live orders). Trip the selected live connector kill switch"
  },
  "/connector/history": {
   "arguments": [
@@ -3189,7 +3189,7 @@
     "type": null
    }
   ],
-  "description": null,
+  "description": "Unused in VTrading (no live orders). Clear the selected live connector kill switch",
   "epilog": null,
   "exclusive": [],
   "groups": [
@@ -3208,7 +3208,7 @@
     "title": "options"
    }
   ],
-  "help": "Clear the selected live connector kill switch"
+  "help": "Unused in VTrading (no live orders). Clear the selected live connector kill switch"
  },
  "/connector/revoke": {
   "arguments": [
@@ -3242,7 +3242,7 @@
     "type": null
    }
   ],
-  "description": null,
+  "description": "Unused in VTrading (no live orders). Revoke the selected live connector OAuth token and mandate",
   "epilog": null,
   "exclusive": [],
   "groups": [
@@ -3261,7 +3261,7 @@
     "title": "options"
    }
   ],
-  "help": "Revoke the selected live connector OAuth token and mandate"
+  "help": "Unused in VTrading (no live orders). Revoke the selected live connector OAuth token and mandate"
  },
  "/connector/runner-settings": {
   "arguments": [
@@ -3598,7 +3598,7 @@
     "type": null
    }
   ],
-  "description": null,
+  "description": "Unused in VTrading (no live orders). Start the selected live connector runner",
   "epilog": null,
   "exclusive": [],
   "groups": [
@@ -3617,7 +3617,7 @@
     "title": "options"
    }
   ],
-  "help": "Start the selected live connector runner"
+  "help": "Unused in VTrading (no live orders). Start the selected live connector runner"
  },
  "/connector/status": {
   "arguments": [
@@ -3704,7 +3704,7 @@
     "type": null
    }
   ],
-  "description": null,
+  "description": "Unused in VTrading (no live orders). Stop the selected live connector runner",
   "epilog": null,
   "exclusive": [],
   "groups": [
@@ -3723,7 +3723,7 @@
     "title": "options"
    }
   ],
-  "help": "Stop the selected live connector runner"
+  "help": "Unused in VTrading (no live orders). Stop the selected live connector runner"
  },
  "/connector/use": {
   "arguments": [
@@ -5185,7 +5185,7 @@
     "title": "options"
    }
   ],
-  "help": "Forward paper accounts; never places real orders"
+  "help": "Forward paper accounts, A-shares by default; never places real orders"
  },
  "/paper/advance": {
   "arguments": [
@@ -5349,16 +5349,16 @@
      "us"
     ],
     "const": "None",
-    "default": "None",
+    "default": "'cn_a'",
     "dest": "market",
-    "help": null,
+    "help": "Paper market. Default cn_a (A-shares). Does not place real orders.",
     "kind": "_StoreAction",
     "metavar": null,
     "nargs": null,
     "option_strings": [
      "--market"
     ],
-    "required": true,
+    "required": false,
     "type": null
    },
    {

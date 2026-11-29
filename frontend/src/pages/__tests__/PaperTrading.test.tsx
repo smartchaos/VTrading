@@ -36,5 +36,6 @@ test("preserves configurable initial ledger and next-session selection", async (
   fireEvent.change(screen.getByLabelText("paper.quantity"), { target: { value: "5" } });
   fireEvent.change(screen.getByLabelText("paper.cost"), { target: { value: "100" } });
   fireEvent.click(screen.getByRole("button", { name: "paper.create" }));
-  await waitFor(() => expect(paperApi.create).toHaveBeenCalledWith({ label: "My simulated account", market: "us", start: "next_session", account_state: { cash: 2500, positions: [{ symbol: "AAPL.US", qty: 5, avg_cost: 100 }] } }));
+  expect(screen.getByLabelText("paper.market")).toHaveValue("cn_a");
+  await waitFor(() => expect(paperApi.create).toHaveBeenCalledWith({ label: "My simulated account", market: "cn_a", start: "next_session", account_state: { cash: 2500, positions: [{ symbol: "AAPL.US", qty: 5, avg_cost: 100 }] } }));
 });

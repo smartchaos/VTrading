@@ -4,6 +4,7 @@ import argparse
 
 from cli.commands import channels_parser, connector_parser, core, data_parser, memory_parser
 from cli.commands import portfolio_parser, provider_parser, research_parser, session_parser
+from src.vtrading_profile import CLI_DESCRIPTION
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -12,7 +13,7 @@ def build_parser() -> argparse.ArgumentParser:
     Returns:
         Argument parser with top-level flags and all command families registered.
     """
-    parser = argparse.ArgumentParser(description="Vibe-Trading CLI")
+    parser = argparse.ArgumentParser(description=CLI_DESCRIPTION)
     core.register_global_arguments(parser)
     parser.add_argument("--swarm-presets", action="store_true", help="List swarm presets")
     parser.add_argument("--swarm-inspect", metavar="PRESET", help="Inspect a swarm preset without running it")

@@ -19,18 +19,18 @@ live in `<runtime_root>/paper-trading/accounts.db`.
 Create `initial-state.json` with your simulated ledger:
 
 ```json
-{"cash": 100000, "positions": [{"symbol": "AAPL.US", "qty": 10, "avg_cost": 330}]}
+{"cash": 1000000, "positions": [{"symbol": "600519.SH", "qty": 100, "avg_cost": 1500}]}
 ```
 
 ```bash
-vibe-trading paper create --label 'US research' --market us --state initial-state.json --start today
+vibe-trading paper create --label 'A-share research' --state initial-state.json --start today
 vibe-trading paper list
 vibe-trading paper show ACCOUNT_ID
 vibe-trading paper advance ACCOUNT_ID --revision 0 --to-date YYYY-MM-DD --orders orders.json
 vibe-trading paper history ACCOUNT_ID
 ```
 
-`orders.json` is an array, e.g. `[{"symbol":"AAPL.US","side":"buy","qty":10}]`.
+`--market` defaults to `cn_a`. Pass `--market hk` or `--market us` only when the simulated book is not A-shares. `orders.json` is an array, e.g. `[{"symbol":"600519.SH","side":"buy","qty":100}]`.
 Use `[]` for valuation only. Replace `--orders` with `--strategy-path PATH` to run
 a strategy. Explicit orders execute on `--to-date`; all intervening dates are
 checked and valued. The revision is returned by `show` and changes on commit.
@@ -65,15 +65,15 @@ Place a Python file under `<runtime_root>/strategies/`. The `SignalEngine` class
 is required; `UNIVERSE` supplies symbols for cash-only accounts.
 
 ```python
-UNIVERSE = ("AAPL.US",)
+UNIVERSE = ("600519.SH",)
 
 class SignalEngine:
     def generate_signals(self, ctx, trade_date):
-        history = ctx.history("AAPL.US")
+        history = ctx.history("600519.SH")
         if len(history) < 20 or ctx.account_state.positions:
             return []
         if history["close"].iloc[-1] > history["close"].iloc[-20:].mean():
-            return [{"symbol": "AAPL.US", "side": "buy", "qty": 1}]
+            return [{"symbol": "600519.SH", "side": "buy", "qty": 100}]
         return []
 ```
 
